@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Pengiriman Resep Baru</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Formulir Pengiriman Resep Baru</h1>
+
+    <div class="main-container">
+      <form action="/submit-recipe" method="post">
+        <fieldset>
+          <legend>Informasi Dasar Resep</legend>
+
+          <p>
+            <label for="recipe-name">Nama Resep:</label><br />
+            <input
+              type="text"
+              id="recipe-name"
+              name="recipe_name"
+              required
+              maxlength="80"
+              placeholder="Masukkan nama resep..."
+            />
+          </p>
+
+          <p>
+            <label for="prep-time">Waktu Persiapan (menit):</label><br />
+            <input
+              type="number"
+              id="prep-time"
+              name="prep_time"
+              min="5"
+              placeholder="Contoh: 45"
+            />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detail Tambahan</legend>
+
+          <p>
+            <label for="difficulty">Tingkat Kesulitan (1-5):</label><br />
+            <input
+              type="range"
+              id="difficulty"
+              name="difficulty"
+              min="1"
+              max="5"
+              step="1"
+              value="3"
+            />
+          </p>
+
+          <p>
+            <label for="recipe-category">Kategori Resep:</label><br />
+            <input
+              list="categories"
+              id="recipe-category"
+              name="recipe_category"
+              placeholder="Pilih kategori..."
+            />
+            <datalist id="categories">
+              <option value="Makanan Pembuka"></option>
+              <option value="Makanan Utama"></option>
+              <option value="Hidangan Penutup"></option>
+              <option value="Minuman"></option>
+            </datalist>
+          </p>
+
+          <!-- BONUS 2: Input bahan-bahan -->
+          <p>
+            <label for="ingredients"
+              >Daftar Bahan (pisahkan dengan Enter):</label
+            ><br />
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              rows="5"
+              cols="40"
+              placeholder="- Tepung 200g&#10;- Gula 50g&#10;- Telur 2 butir"
+            ></textarea>
+          </p>
+
+          <!-- BONUS 2: Input deskripsi -->
+          <p>
+            <label for="description">Deskripsi Resep:</label><br />
+            <textarea
+              id="description"
+              name="description"
+              rows="3"
+              cols="40"
+              placeholder="Tuliskan deskripsi singkat resep Anda..."
+            ></textarea>
+          </p>
+        </fieldset>
+
+        <button type="submit">Kirim Resep</button>
+      </form>
+
+      <article>
+        <h2>Pratinjau Halaman Resep</h2>
+
+        <header>
+          <h1 id="preview-title">Judul Resep Akan Muncul Di Sini</h1>
+          <p>
+            Waktu persiapan:
+            <time id="preview-time" datetime="PT45M">-- menit</time>
+          </p>
+        </header>
+
+        <figure>
+          <img
+            src="placeholder.jpg"
+            alt="Gambar hidangan utama resep"
+            width="300"
+          />
+          <figcaption id="preview-description">
+            Deskripsi singkat atau caption untuk gambar.
+          </figcaption>
+        </figure>
+
+        <!-- BONUS 2: Pratinjau bahan-bahan -->
+        <h3>Bahan-bahan</h3>
+        <ul id="preview-ingredients-list">
+          <li>Bahan-bahan akan muncul di sini...</li>
+        </ul>
+
+        <footer>
+          <p>
+            Tingkat Kesulitan:
+            <meter
+              id="preview-difficulty"
+              min="0"
+              max="5"
+              value="3"
+              title="3 dari 5"
+            >
+              Sedang
+            </meter>
+          </p>
+          <p id="preview-difficulty-text">Sedang</p>
+        </footer>
+      </article>
+    </div>
+    <!--Mulai-->
+    <hr>
+    <section id="inspirasi-resep">
+      <h2>Inspirasi Resep</h2>
+
+      <p id="loading-indicator">Memuat Resep...</p>
+      <p id="error-message" style="display: none; color: red;"></p>
+      
+      <div id="resep-container"></div>
+    </section>
+    <!--Akhir-->
+
+    <script src="script.js"></script>
+  </body>
+</html>
